@@ -17,5 +17,6 @@ import { UsersService } from './users.service';
   ],
   controllers: [UsersController],
   providers: [UsersService],
+  exports: [JwtModule],
 })
-export class UsersModule {}
+export class UsersModule { }
