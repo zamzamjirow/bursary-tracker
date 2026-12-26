@@ -1,8 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Bursary } from './bursary.schema';
 import { CreateBursaryDto } from './create-bursary.dto';
+import { UpdateBursaryDto } from './update-bursary.dto';
 
 @Injectable()
 export class BursariesService {
@@ -23,5 +24,33 @@ export class BursariesService {
       .limit(limit);
     const total = await this.bursaryModel.countDocuments(filter);
     return { items, total, page };
+  }
+
+  async findOne(id: string) {
+    const bursary = await this.bursaryModel.findById(id);
+    if (!bursary) throw new NotFoundException('Bursary not found');
+    return bursary;
+  }
+
+  async update(id: string, dto: UpdateBursaryDto, userId: string) {
+    const bursary = await this.findOwn(id, userId);
+    const changes = Object.fromEntries(
+      Object.entries(dto).filter(([, value]) => value !== undefined),
+    );
+    bursary.set(changes);
+    return bursary.save();
+  }
+
+  async remove(id: string, userId: string) {
+    const bursary = await this.findOwn(id, userId);
+    await bursary.deleteOne();
+  }
+
+  private async findOwn(id: string, userId: string) {
+    const bursary = await this.findOne(id);
+    if (bursary.providerId.toString() !== userId) {
+      throw new ForbiddenException('This is not your bursary');
+    }
+    return bursary;
   }
 }
