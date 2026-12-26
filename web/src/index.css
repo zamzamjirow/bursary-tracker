@@ -42,3 +42,15 @@ button.link {
   color: #b91c1c;
   margin: 0;
 }
+
+article {
+  background: white;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+section>input {
+  width: 100%;
+  box-sizing: border-box;
+}

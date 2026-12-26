@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import Applications from './Applications';
+import Bursaries from './Bursaries';
 import Login from './Login';
 
 type User = { sub: string; role: string };
@@ -7,6 +9,7 @@ type User = { sub: string; role: string };
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(() => !!localStorage.getItem('token'));
+  const [screen, setScreen] = useState('bursaries');
 
   function loadUser() {
     api('/users/me')
@@ -22,6 +25,7 @@ export default function App() {
   function logout() {
     localStorage.removeItem('token');
     setUser(null);
+    setScreen('bursaries');
   }
 
   return (
@@ -32,7 +36,12 @@ export default function App() {
       ) : user ? (
         <>
           <p>You are logged in as a {user.role}.</p>
-          <button onClick={logout}>Log out</button>
+          <nav>
+            <button onClick={() => setScreen('bursaries')}>Bursaries</button>{' '}
+            <button onClick={() => setScreen('applications')}>Applications</button>{' '}
+            <button onClick={logout}>Log out</button>
+          </nav>
+          {screen === 'bursaries' ? <Bursaries role={user.role} /> : <Applications role={user.role} />}
         </>
       ) : (
         <Login onLogin={loadUser} />
