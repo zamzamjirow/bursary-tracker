@@ -3,6 +3,7 @@ import { api } from './api';
 import Applications from './Applications';
 import Bursaries from './Bursaries';
 import Login from './Login';
+import PostBursary from './PostBursary';
 
 type User = { sub: string; role: string };
 
@@ -39,9 +40,16 @@ export default function App() {
           <nav>
             <button onClick={() => setScreen('bursaries')}>Bursaries</button>{' '}
             <button onClick={() => setScreen('applications')}>Applications</button>{' '}
+            {user.role === 'provider' && (
+              <>
+                <button onClick={() => setScreen('post')}>Post</button>{' '}
+              </>
+            )}
             <button onClick={logout}>Log out</button>
           </nav>
-          {screen === 'bursaries' ? <Bursaries role={user.role} /> : <Applications role={user.role} />}
+          {screen === 'bursaries' && <Bursaries role={user.role} />}
+          {screen === 'applications' && <Applications role={user.role} />}
+          {screen === 'post' && <PostBursary onPosted={() => setScreen('bursaries')} />}
         </>
       ) : (
         <Login onLogin={loadUser} />
