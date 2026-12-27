@@ -7,8 +7,8 @@ Students struggle to keep track of bursary applications because opportunities an
 A provider posts a bursary, a student applies, and the provider accepts or rejects. The student sees the status.
 
 ## Live links
-- App: PASTE-STATIC-SITE-LINK
-- API docs: PASTE-BACKEND-LINK/docs
+- App: https://bursary-hub-7qv6.onrender.com
+- API docs: https://bursary-tracker.onrender.com/docs
 
 The free server sleeps when unused, so the first request can take up to a minute.
 
