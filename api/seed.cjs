@@ -18,8 +18,8 @@ async function seed() {
     return db.collection('users').findOne({ email });
   }
 
-  const provider = await addUser('Demo Provider', 'demo.provider@example.com', 'provider');
-  await addUser('Demo Student', 'demo.student@example.com', 'student');
+  const provider = await addUser('Demo Provider', 'provider@example.com', 'provider');
+  await addUser('Demo Student', 'student@example.com', 'student');
 
   for (let i = 1; i <= 12; i++) {
     const title = `Sample Bursary ${i}`;
